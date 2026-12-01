@@ -11,16 +11,39 @@ const ContactPage: React.FC = () => {
     event.preventDefault();
     const form = event.currentTarget;
 
+    const accessKey = import.meta.env.VITE_WEB3_FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setResult("Configuration error: Mail service key is missing.");
+      return;
+    }
+
     setIsSubmitting(true);
     setResult("Sending...");
 
     const formData = new FormData(form);
-    formData.append("access_key", import.meta.env.VITE_WEB3_FORMS_ACCESS_KEY || "8c4fbd4e-4b37-4dfa-a9e3-411d469ddcd2");
+    const nameVal = (formData.get("name") as string)?.trim() || "";
+    const contactVal = (formData.get("contact") as string)?.trim() || "";
+    const messageVal = (formData.get("message") as string)?.trim() || "";
+    const isEmail = contactVal.includes("@");
+
+    const payload = {
+      access_key: accessKey,
+      name: nameVal,
+      ...(isEmail ? { email: contactVal } : { phone: contactVal }),
+      message: messageVal,
+      subject: "New Project Inquiry from abhaykishor.me",
+      from_name: "AbhaY Portfolio",
+      botcheck: false,
+    };
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: formData
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();
@@ -87,8 +110,7 @@ const ContactPage: React.FC = () => {
             </div>
 
             <form onSubmit={onSubmit} className="space-y-4">
-              <input type="hidden" name="subject" value="New Project Inquiry from Portfolio" />
-              <input type="hidden" name="from_name" value="Portfolio Contact" />
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
 
               <div>
                 <label className="text-[11px] font-mono font-bold uppercase tracking-widest text-light-text-muted dark:text-dark-text-muted mb-1 block">Your Name</label>
@@ -105,7 +127,7 @@ const ContactPage: React.FC = () => {
                 <label className="text-[11px] font-mono font-bold uppercase tracking-widest text-light-text-muted dark:text-dark-text-muted mb-1 block">Contact / Email</label>
                 <input 
                   type="text" 
-                  name="email" 
+                  name="contact" 
                   required 
                   placeholder="e.g. +91 8273746070 or parul130@example.com"
                   pattern="^([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}|(\+?\d{1,4}[\s\-]?)?(\(?\d{1,4}\)?[\s\-]?)?[\d\s\-]{7,15})$"
