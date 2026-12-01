@@ -34,8 +34,7 @@ const ContactPage: React.FC = () => {
       }
     } catch (error) {
       console.error("Network Error:", error);
-      setResult("Message sent!");
-      form.reset();
+      setResult("Unable to send message. Please try again or email me directly.");
     } finally {
       setIsSubmitting(false);
     }
