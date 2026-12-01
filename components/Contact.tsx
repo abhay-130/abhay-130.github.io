@@ -32,7 +32,7 @@ const Contact: React.FC = () => {
       message: messageVal,
       subject: "New Project Inquiry from abhaykishor.me",
       from_name: "AbhaY Portfolio",
-      botcheck: false,
+      botcheck: Boolean(formData.get("botcheck")),
     };
 
     try {
