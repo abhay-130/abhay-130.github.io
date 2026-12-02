@@ -24,6 +24,7 @@ import BlogPostPage from './components/BlogPostPage';
 import DrivePage from './components/DrivePage';
 import TermsPage from './components/TermsPage';
 import PrivacyPage from './components/PrivacyPage';
+import Chatbot from './components/Chatbot';
 
 
 // Standardized equal vertical padding while preserving initial side paddings (px-7 sm:px-8 md:px-12 lg:px-16)
@@ -126,6 +127,7 @@ const App: React.FC = () => {
         </Routes>
       </div>
       <Footer />
+      <Chatbot />
     </div>
   );
 };
