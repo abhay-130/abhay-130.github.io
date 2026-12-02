@@ -1,4 +1,4 @@
-import{g as Be}from"./index-B0FVwsr1.js";var z={exports:{}};/** @license
+import{g as Be}from"./index-54ODsr4W.js";var z={exports:{}};/** @license
  * eventsource.js
  * Available under MIT License (MIT)
  * https://github.com/Yaffle/EventSource/
