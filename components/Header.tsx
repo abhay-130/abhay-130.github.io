@@ -12,7 +12,7 @@ const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDriveExpanded, setIsDriveExpanded] = useState(true);
   const location = useLocation();
-  const inactivityTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isDrivePage = location.pathname === '/drive';
 

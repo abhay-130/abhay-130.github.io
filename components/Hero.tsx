@@ -7,7 +7,7 @@ interface LanguageContent {
   line2: string; 
 }
 
-const fallbackImage = 'landing-page-images/abhay-profile.JPG';
+const fallbackImage = '/landing-page-images/abhay-profile.JPG';
 
 const Hero: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

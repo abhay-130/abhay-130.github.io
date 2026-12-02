@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaqItem } from '../types';
 
 const faqData: FaqItem[] = [
@@ -98,12 +99,12 @@ const Faq: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 mt-2">
-                    <a 
-                        href="./contact" 
+                    <Link 
+                        to="/contact" 
                         className="px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider rounded-full border border-black dark:border-white text-light-text dark:text-dark-text hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 shadow-sm"
                     >
                         ASK MORE →
-                    </a>
+                    </Link>
 
                     <a 
                         href="mailto:abhaykishor130@gmail.com" 
