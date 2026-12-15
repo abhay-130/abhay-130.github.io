@@ -31,7 +31,7 @@ const portableTextComponents: PortableTextComponents = {
             </h3>
         ),
         normal: ({ children }) => (
-            <p className="text-base sm:text-lg leading-relaxed mb-6 text-light-text-muted dark:text-dark-text-muted">
+            <p className="text-base sm:text-lg leading-relaxed mb-1 text-light-text-muted dark:text-dark-text-muted">
                 {children}
             </p>
         ),
@@ -43,12 +43,12 @@ const portableTextComponents: PortableTextComponents = {
     },
     list: {
         bullet: ({ children }) => (
-            <ul className="list-disc list-outside ml-6 mb-6 space-y-2 text-light-text-muted dark:text-dark-text-muted">
+            <ul className="list-disc list-outside ml-6 mb-1 space-y-2 text-light-text-muted dark:text-dark-text-muted">
                 {children}
             </ul>
         ),
         number: ({ children }) => (
-            <ol className="list-decimal list-outside ml-6 mb-6 space-y-2 text-light-text-muted dark:text-dark-text-muted">
+            <ol className="list-decimal list-outside ml-6 mb-1 space-y-2 text-light-text-muted dark:text-dark-text-muted">
                 {children}
             </ol>
         ),
