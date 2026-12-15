@@ -179,7 +179,7 @@ const ProjectsPage: React.FC = () => {
                             size={14}
                             className="text-white dark:text-white hover:bg-theme-red dark:hover:bg-theme-red hover:text-white dark:hover:text-white font-extrabold uppercase tracking-wider rounded-full px-8 py-3.5 text-xs sm:text-sm transition-all duration-300 shadow-md"
                           >
-                            Case Study→
+                            Case Study →
                           </ResizableButton>
                         </Link>
                       )}

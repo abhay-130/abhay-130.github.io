@@ -13,7 +13,7 @@ const faqData: FaqItem[] = [
     },
     {
         question: 'Is it true that Architecture students at IIT never sleep?',
-        answer: 'I just to say that my relationship with caffeine is very committed. I sleep enough to function, but stay awake enough to make sure every pixel is perfect.',
+        answer: 'I like to say that my relationship with caffeine is very committed. I sleep enough to function, but stay awake enough to make sure every pixel is perfect.',
     },
     {
         question: 'Can you handle my project alongside your degree?',
@@ -29,7 +29,7 @@ const faqData: FaqItem[] = [
     },
     {
         question: 'What do you do when the WiFi goes down?',
-        answer: 'I grab my camera and head out. Whether its street photography or hiking, I need fresh air to reset my creative brain.',
+        answer: 'I grab my camera and head out. Whether it’s street photography or hiking, I need fresh air to reset my creative brain.',
     },
     {
         question: 'Any hidden talents besides design?',

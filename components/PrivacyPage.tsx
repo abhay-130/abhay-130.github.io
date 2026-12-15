@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 
 const PrivacyPage: React.FC = () => {
     useEffect(() => {
@@ -65,13 +64,6 @@ const PrivacyPage: React.FC = () => {
                     </p>
                 </section>
             </article>
-
-            {/* Back to Home Link with matching top spacing */}
-            <div className="mt-12 sm:mt-16 pt-6 border-t border-gray-200 dark:border-gray-800">
-                <Link to="/" className="inline-block text-theme-red font-bold uppercase tracking-[3px] text-xs sm:text-sm hover:underline">
-                    ← Back to Home
-                </Link>
-            </div>
 
         </main>
     );

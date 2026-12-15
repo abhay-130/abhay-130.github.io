@@ -157,13 +157,6 @@ const BlogsPage: React.FC = () => {
                     })}
                 </div>
             </section>
-
-            {/* Minimal Footer Link */}
-            <div className="text-center py-12 border-t border-gray-100 dark:border-gray-800">
-                <Link to="/" className="text-sm font-semibold text-light-text-muted dark:text-dark-text-muted hover:text-black dark:hover:text-white transition-colors">
-                    ← Back to Home
-                </Link>
-            </div>
         </main>
     );
 };

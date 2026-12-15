@@ -53,7 +53,7 @@ const services = [
   {
     id: 'architecture',
     icon: <ArchIcon />,
-    title: 'Architectur & Planning',
+    title: 'Architecture & Planning',
     subtitle: 'Physical Spaces',
     description: 'Helping homeowners and clients with 3D front elevations, house planning, and interior layouts.',
     deliverables: [
