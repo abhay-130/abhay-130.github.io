@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { sanityClient } from './data/sanityClient';
+import SnowCap from './SnowCap';
 
 interface LanguageContent {
   lang: string;
@@ -120,12 +121,15 @@ const Hero: React.FC = () => {
 
       {/* 2. FIXED SIZE PHOTO CONTAINER (NO BADGE OVERLAY) */}
       <div className="flex-shrink-0 shrink-0 w-[280px] sm:w-[380px] lg:w-[440px] xl:w-[480px] flex justify-center lg:justify-end">
-        <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl border border-black/10 dark:border-white/10">
-          <img
-            src={heroImageUrl}
-            alt="Abhay Kishor"
-            className="w-full h-full object-cover rounded-[2rem]"
-          />
+        <div className="relative w-full">
+          <SnowCap variant="card" />
+          <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl border border-black/10 dark:border-white/10">
+            <img
+              src={heroImageUrl}
+              alt="Abhay Kishor"
+              className="w-full h-full object-cover rounded-[2rem]"
+            />
+          </div>
         </div>
       </div>
 

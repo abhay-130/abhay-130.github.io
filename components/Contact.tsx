@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import React, { useState } from 'react';
 import { MailIcon, MapPinIcon, PhoneIcon } from './icons';
+import SnowCap from './SnowCap';
 
 const Contact: React.FC = () => {
   const [result, setResult] = useState("");
@@ -68,7 +69,9 @@ const Contact: React.FC = () => {
       <div className="flex flex-col lg:flex-row gap-8 sm:gap-12 lg:gap-14 items-start w-full">
         
         {/* Left Column: Form Card */}
-        <div className="flex-1 w-full bg-gray-50 dark:bg-gray-900/60 p-6 sm:p-8 md:p-10 rounded-[2.5rem] border border-black/5 dark:border-white/10 shadow-xl relative overflow-hidden">
+        <div className="relative flex-1 w-full">
+          <SnowCap variant="card" />
+          <div className="w-full bg-gray-50 dark:bg-gray-900/60 p-6 sm:p-8 md:p-10 rounded-[2.5rem] border border-black/5 dark:border-white/10 shadow-xl relative overflow-hidden">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl sm:text-2xl font-black text-theme-red tracking-tight">Message for AbhaY</h3>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">
@@ -129,6 +132,7 @@ const Contact: React.FC = () => {
               </p>
             )}
           </form>
+          </div>
         </div>
 
         {/* Right Column: Title & Information Cards */}

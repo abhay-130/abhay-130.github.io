@@ -25,6 +25,8 @@ import DrivePage from './components/DrivePage';
 import TermsPage from './components/TermsPage';
 import PrivacyPage from './components/PrivacyPage';
 import Chatbot from './components/Chatbot';
+import SnowEffect from './components/SnowEffect';
+import { SnowContext } from './components/SnowContext';
 
 
 // Standardized equal vertical padding while preserving initial side paddings (px-7 sm:px-8 md:px-12 lg:px-16)
@@ -63,9 +65,25 @@ const HomePage: React.FC = () => (
 
 const App: React.FC = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [snowEnabled, setSnowEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const saved = localStorage.getItem('snowEnabled');
+    if (saved !== null) return saved === 'true';
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return !prefersReducedMotion;
+  });
   const location = useLocation();
   
   const isDrivePage = location.pathname === '/drive';
+
+  const toggleSnow = () => {
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('snowEnabled', String(next));
+      return next;
+    });
+  };
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -104,11 +122,18 @@ const App: React.FC = () => {
 
         // 2. Standard Shell Render for All Other Pages
         return (
-          <div className="bg-white dark:bg-dark-bg text-light-text dark:text-dark-text font-poppins transition-colors duration-400 ease-in-out overflow-x-hidden">
-            <ScrollToTop />
+          <SnowContext.Provider value={{ snowEnabled, toggleSnow }}>
+            <div className="bg-white dark:bg-dark-bg text-light-text dark:text-dark-text font-poppins transition-colors duration-400 ease-in-out overflow-x-hidden">
+              <ScrollToTop />
+              <SnowEffect enabled={snowEnabled} isDarkMode={isDarkMode} />
 
-      {/* Header with Theme Switcher */}
-      <Header isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+      {/* Header with Theme Switcher & Snow Toggle */}
+      <Header
+        isDarkMode={isDarkMode}
+        toggleTheme={toggleTheme}
+        snowEnabled={snowEnabled}
+        toggleSnow={toggleSnow}
+      />
 
       <div className={pageShellClassName}>
         <Routes>
@@ -128,8 +153,9 @@ const App: React.FC = () => {
       </div>
       <Footer />
       <Chatbot />
-    </div>
-  );
+            </div>
+          </SnowContext.Provider>
+        );
 };
 
 export default App;

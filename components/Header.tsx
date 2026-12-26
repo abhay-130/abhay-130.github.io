@@ -1,14 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle'; 
-import { MenuIcon, XIcon } from './icons';
+import SnowCap from './SnowCap';
+import { MenuIcon, SnowflakeIcon, XIcon } from './icons';
 
 interface HeaderProps {
   isDarkMode: boolean;
   toggleTheme: () => void;
+  snowEnabled: boolean;
+  toggleSnow: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme }) => {
+const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme, snowEnabled, toggleSnow }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDriveExpanded, setIsDriveExpanded] = useState(true);
   const location = useLocation();
@@ -101,10 +104,11 @@ const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme }) => {
         </div>
       ) : (
         /* STANDARD FLOATING GLASS PILL (ALWAYS ON OTHER PAGES, FOLDS ON DRIVE PAGE) */
-        <div className="max-w-[1440px] mx-auto h-16 md:h-20 flex items-center justify-between px-4 sm:px-8 md:px-10 lg:px-16 xl:px-20 
+        <div className="relative max-w-[1440px] mx-auto h-16 md:h-20 flex items-center justify-between px-4 sm:px-8 md:px-10 lg:px-16 xl:px-20 
                         bg-white/10 dark:bg-black/20 backdrop-blur-md 
                         border border-white/20 dark:border-white/10 
                         rounded-full shadow-lg transition-all duration-500 pointer-events-auto">
+          <SnowCap variant="pill" enabled={snowEnabled} />
           
           {/* 1. LOGO / BRAND NAME */}
           <div className="flex-shrink-0">
@@ -154,8 +158,22 @@ const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme }) => {
               {isMenuOpen ? <XIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
             </button>
 
-            {/* Theme Toggle */}
-            <div className="flex items-center">
+            {/* Snow Toggle & Theme Toggle */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleSnow}
+                aria-label={snowEnabled ? 'Turn off snowfall' : 'Turn on snowfall'}
+                aria-pressed={snowEnabled}
+                title={snowEnabled ? 'Let it snow: ON' : 'Let it snow: OFF'}
+                className={`relative z-10 px-2 py-1 rounded-full text-base sm:text-lg transition-all duration-300 ease-in-out hover:scale-110 ${
+                  snowEnabled
+                    ? 'bg-slate-200 dark:bg-slate-700 text-sky-600 dark:text-sky-200 ring-1 ring-sky-400/40'
+                    : 'bg-gray-200/80 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400'
+                }`}
+              >
+                <SnowflakeIcon className="w-5 h-5" />
+              </button>
               <ThemeToggle isDarkMode={isDarkMode} toggleTheme={toggleTheme} variant="relative" />
             </div>
 

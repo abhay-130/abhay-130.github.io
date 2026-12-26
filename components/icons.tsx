@@ -32,3 +32,10 @@ export const PauseIcon = (props: IconProps) => <Icon {...props}><path d="M8 5v14
 export const PlayIcon = (props: IconProps) => <Icon {...props}><path d="m8 5 11 7-11 7Z" /></Icon>;
 export const CameraIcon = (props: IconProps) => <Icon {...props}><path d="M14.5 4 16 7h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4l1.5-3Z" /><circle cx="12" cy="13" r="3" /></Icon>;
 export const StarIcon = (props: IconProps) => <Icon {...props}><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z" /></Icon>;
+export const SnowflakeIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 2v20M2 12h20" />
+    <path d="m20 16-4-4 4-4M4 8l4 4-4 4" />
+    <path d="m16 4-4 4-4-4M8 20l4-4 4 4" />
+  </Icon>
+);
