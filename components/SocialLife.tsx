@@ -90,6 +90,7 @@ const SocialLife: React.FC = () => {
                     src={imgSrc}
                     alt={`Gallery moment ${index + 1}`}
                     loading="lazy"
+                    decoding="async"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>

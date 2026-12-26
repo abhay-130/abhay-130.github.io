@@ -127,6 +127,9 @@ const Hero: React.FC = () => {
             <img
               src={heroImageUrl}
               alt="Abhay Kishor"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="w-full h-full object-cover rounded-[2rem]"
             />
           </div>

@@ -116,6 +116,8 @@ const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, 
                         <img
                             src={post.image}
                             alt={post.title}
+                            loading="lazy"
+                            decoding="async"
                             className="relative z-10 w-full h-full object-contain"
                         />
                         <div className="absolute inset-0 flex items-center justify-center z-20">
@@ -143,6 +145,8 @@ const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, 
                                     <img
                                         src={imgUrl}
                                         alt={`${post.title} - ${idx + 1}`}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-contain max-h-[580px]"
                                     />
                                 </div>
@@ -163,6 +167,8 @@ const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, 
                         <img
                             src={post.image}
                             alt={post.title}
+                            loading="lazy"
+                            decoding="async"
                             className="relative z-10 w-full h-full object-contain max-h-[580px]"
                         />
                     </div>
@@ -498,6 +504,8 @@ const SocialLifePage: React.FC = () => {
                                         <img 
                                             src={img.src} 
                                             alt={img.caption}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="object-cover w-full h-full" 
                                             onError={(e) => {
                                                 (e.target as HTMLElement).style.display = 'none';

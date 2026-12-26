@@ -10,6 +10,17 @@ export default defineConfig({
       '@': path.resolve(__dirname, '.'),
     }
   },
+  build: {
+    target: 'es2020',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'sanity-vendor': ['@sanity/client', '@portabletext/react'],
+        },
+      },
+    },
+  },
   preview: {
     port: 4173,
     strictPort: true,

@@ -38,6 +38,8 @@ const Softwares: React.FC = () => {
                     {[...skillsLogos, ...skillsLogos].map((logo, i) => (
                         <img 
                             key={i} src={logo} alt="Skill" 
+                            loading="lazy"
+                            decoding="async"
                             className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 lg:h-20 lg:w-20 object-contain mr-8 sm:mr-10 md:mr-12"
                         />
                     ))}

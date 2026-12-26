@@ -168,6 +168,8 @@ const ProjectDetailPage: React.FC = () => {
           <img
             src={activeImage || project.mainImage}
             alt={project.title}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover transition-all duration-500"
           />
         </div>
@@ -185,7 +187,7 @@ const ProjectDetailPage: React.FC = () => {
                     : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
-                <img src={img} alt={`Shot ${idx + 1}`} className="w-full h-full object-cover" />
+                <img src={img} alt={`Shot ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

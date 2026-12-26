@@ -866,6 +866,9 @@ const SnowEffect: React.FC<SnowEffectProps> = ({
 
     let animFrameId = 0;
     let lastTime = performance.now();
+    let idleHandle: number | null = null;
+    let idleTimeout: ReturnType<typeof setTimeout> | null = null;
+    let cancelled = false;
 
     const frame = (now: number) => {
       const dtMs = Math.min(34, now - lastTime);
@@ -1156,9 +1159,31 @@ const SnowEffect: React.FC<SnowEffectProps> = ({
       animFrameId = requestAnimationFrame(frame);
     };
 
-    animFrameId = requestAnimationFrame(frame);
+    const startLoop = () => {
+      if (cancelled) return;
+      lastTime = performance.now();
+      animFrameId = requestAnimationFrame(frame);
+    };
+
+    // Defer starting the snow physics loop slightly after first paint so Hero renders immediately
+    const winWithIdle = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof winWithIdle.requestIdleCallback === 'function') {
+      idleHandle = winWithIdle.requestIdleCallback(startLoop, { timeout: 250 });
+    } else {
+      idleTimeout = setTimeout(startLoop, 120);
+    }
 
     return () => {
+      cancelled = true;
+      if (idleHandle !== null && typeof winWithIdle.cancelIdleCallback === 'function') {
+        winWithIdle.cancelIdleCallback(idleHandle);
+      }
+      if (idleTimeout !== null) {
+        clearTimeout(idleTimeout);
+      }
       cancelAnimationFrame(animFrameId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);

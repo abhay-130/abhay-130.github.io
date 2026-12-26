@@ -67,6 +67,8 @@ const CurtainCall: React.FC = () => {
         <img 
           src="/landing-page-images/conclusion-image.jpg" 
           alt="Thank You" 
+          loading="lazy"
+          decoding="async"
           className="w-full max-w-[550px] h-auto rounded-3xl object-cover" 
         />
       </div>

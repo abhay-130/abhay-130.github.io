@@ -182,6 +182,8 @@ const AboutPage: React.FC = () => {
                             <img 
                                 src="/landing-page-images/abhay-profile.JPG" 
                                 alt="Abhay Kishor" 
+                                loading="eager"
+                                decoding="async"
                                 className="rounded-[2.5rem] object-cover w-full h-[420px] sm:h-[500px] md:h-[580px] transition-transform duration-700 ease-out group-hover:scale-105" 
                             />
 

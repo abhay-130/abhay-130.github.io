@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -12,19 +12,7 @@ import Blog from './components/Blog';
 import Contact from './components/Contact';
 import CurtainCall from './components/CurtainCall';
 import Footer from './components/Footer';
-import AboutPage from './components/AboutPage';
-import ProjectsPage from './components/ProjectsPage';
-import ProjectDetailPage from './components/ProjectDetailPage';
-import SocialLifePage from './components/SocialLifePage';
-import ServicesPage from './components/ServicesPage';
-import BlogsPage from './components/BlogsPage';
-import ContactPage from './components/ContactPage';
 import ScrollToTop from './components/ScrollToTop';
-import BlogPostPage from './components/BlogPostPage';
-import DrivePage from './components/DrivePage';
-import TermsPage from './components/TermsPage';
-import PrivacyPage from './components/PrivacyPage';
-import Chatbot from './components/Chatbot';
 import SnowEffect from './components/SnowEffect';
 import {
   DEFAULT_SNOW_SETTINGS,
@@ -32,6 +20,24 @@ import {
   SnowSettings,
   SnowSurfaceEntry,
 } from './components/SnowContext';
+
+// Lazy-load non-home route pages and off-screen Chatbot overlay for faster cold initial load
+const AboutPage = lazy(() => import('./components/AboutPage'));
+const ProjectsPage = lazy(() => import('./components/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage'));
+const SocialLifePage = lazy(() => import('./components/SocialLifePage'));
+const ServicesPage = lazy(() => import('./components/ServicesPage'));
+const BlogsPage = lazy(() => import('./components/BlogsPage'));
+const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
+const ContactPage = lazy(() => import('./components/ContactPage'));
+const DrivePage = lazy(() => import('./components/DrivePage'));
+const TermsPage = lazy(() => import('./components/TermsPage'));
+const PrivacyPage = lazy(() => import('./components/PrivacyPage'));
+const Chatbot = lazy(() => import('./components/Chatbot'));
+
+const RouteFallback: React.FC = () => (
+  <div className="min-h-[40vh] w-full flex items-center justify-center" aria-busy="true" />
+);
 
 
 // Standardized equal vertical padding while preserving initial side paddings (px-7 sm:px-8 md:px-12 lg:px-16)
@@ -158,9 +164,11 @@ const App: React.FC = () => {
           return (
             <div className="w-screen h-screen overflow-hidden bg-black">
               <ScrollToTop />
-              <Routes>
-                <Route path="/drive" element={<DrivePage />} />
-              </Routes>
+              <Suspense fallback={<div className="w-screen h-screen bg-black" />}>
+                <Routes>
+                  <Route path="/drive" element={<DrivePage />} />
+                </Routes>
+              </Suspense>
             </div>
           );
         }
@@ -203,23 +211,27 @@ const App: React.FC = () => {
       />
 
       <div className={pageShellClassName}>
-        <Routes>
-          <Route path="/" element={<HomePage />} /> 
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/social-life" element={<SocialLifePage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/blogs" element={<BlogsPage />} />
-          <Route path="/blogs/:id" element={<BlogPostPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/drive" element={<DrivePage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} /> 
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="/social-life" element={<SocialLifePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blogs/:id" element={<BlogPostPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/drive" element={<DrivePage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+          </Routes>
+        </Suspense>
       </div>
       <Footer />
-      <Chatbot />
+      <Suspense fallback={null}>
+        <Chatbot />
+      </Suspense>
             </div>
           </SnowContext.Provider>
         );

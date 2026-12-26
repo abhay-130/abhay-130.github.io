@@ -179,7 +179,7 @@ const BlogPostPage: React.FC = () => {
                             allowFullScreen
                         />
                     ) : article.image ? (
-                        <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
+                        <img src={article.image} alt={article.title} loading="eager" decoding="async" className="w-full h-full object-cover" />
                     ) : null}
                 </div>
             </div>

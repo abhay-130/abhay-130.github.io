@@ -18,6 +18,8 @@ const About: React.FC = () => {
                         <img 
                             src="/landing-page-images/abhay-profile.JPG" 
                             alt="Abhay Kishor" 
+                            loading="lazy"
+                            decoding="async"
                             className="rounded-[2rem] object-cover w-full h-[380px] sm:h-[460px] md:h-[500px] transition-transform duration-700 ease-out group-hover:scale-105" 
                         />
 
