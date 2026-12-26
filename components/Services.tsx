@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ServiceItem } from '../types';
+import SnowCap from './SnowCap';
 
 // Local services data
 function BrandingIcon() {
@@ -85,8 +86,9 @@ const Services: React.FC = () => {
         {services.map((service, index) => (
           <div 
             key={index} 
-            className="flex flex-col p-6 sm:p-8 rounded-[2rem] bg-gray-50/50 dark:bg-white/[0.02] border border-black/10 dark:border-white/10 hover:border-theme-red/50 dark:hover:border-theme-red/50 transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 group"
+            className="relative flex flex-col p-6 sm:p-8 rounded-[2rem] bg-gray-50/50 dark:bg-white/[0.02] border border-black/10 dark:border-white/10 hover:border-theme-red/50 dark:hover:border-theme-red/50 transition-all duration-300 shadow-md hover:shadow-2xl hover:-translate-y-2 group"
           >
+            <SnowCap variant="card" seed={index} />
             {/* Service Header: Icon & Title */}
             <div className="flex items-center gap-4 sm:gap-6 mb-6 sm:mb-8">
               <div className="transform group-hover:scale-105 transition-transform duration-300">

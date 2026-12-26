@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SnowCap from './SnowCap';
 
 const projectItems = [
   { image: '/landing-page-images/architecture.jpg', title: 'Architecture', category: 'Spaces & Structures' },
@@ -44,12 +45,13 @@ const Projects: React.FC = () => {
       </div>
 
       {/* Horizontal Scroll Cards Track with Custom High-Contrast Scrollbar */}
-      <div className="custom-projects-scrollbar flex overflow-x-auto space-x-4 sm:space-x-6 md:space-x-8 pb-6 sm:pb-8 -mx-4 sm:-mx-0 px-4 sm:px-0 snap-x snap-mandatory">
+      <div className="custom-projects-scrollbar flex overflow-x-auto space-x-4 sm:space-x-6 md:space-x-8 pt-3 pb-6 sm:pb-8 -mx-4 sm:-mx-0 px-4 sm:px-0 snap-x snap-mandatory">
         {projectItems.map((item, index) => (
-          <div 
-            key={index} 
-            className="flex-shrink-0 snap-start w-[280px] h-[400px] sm:w-[320px] sm:h-[450px] md:w-[420px] md:h-[560px] rounded-[2rem] overflow-hidden relative group border border-black/10 dark:border-white/10 shadow-lg hover:shadow-2xl hover:shadow-theme-red/10 transition-all duration-500"
-          >
+          <div key={index} className="relative flex-shrink-0 snap-start w-[280px] h-[400px] sm:w-[320px] sm:h-[450px] md:w-[420px] md:h-[560px] group">
+            <SnowCap variant="card" seed={index} />
+            <div 
+              className="w-full h-full rounded-[2rem] overflow-hidden relative border border-black/10 dark:border-white/10 shadow-lg hover:shadow-2xl hover:shadow-theme-red/10 transition-all duration-500"
+            >
             {/* Background Image */}
             <img 
               src={item.image} 
@@ -86,6 +88,7 @@ const Projects: React.FC = () => {
                   →
                 </span>
               </Link>
+            </div>
             </div>
           </div>
         ))}

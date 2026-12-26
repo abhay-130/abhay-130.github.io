@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sanityClient } from './data/sanityClient';
 import { blogArticles as staticBlogArticles } from './data/blogData';
+import SnowCap from './SnowCap';
 
 interface BlogArticle {
     id: string;
@@ -107,26 +108,29 @@ const Blog: React.FC = () => {
                 {/* Featured Main Article */}
                 {mainArticle && (
                     <div className="lg:w-2/3 group flex flex-col">
-                        <Link 
-                            to={`/blogs/${mainArticle.id}`}
-                            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                            className="block overflow-hidden rounded-[2rem] mb-5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 relative shadow-lg group-hover:shadow-2xl group-hover:shadow-theme-red/10 transition-all duration-500"
-                        >
-                            <div className="relative w-full aspect-[16/9] overflow-hidden">
-                                {/* Category Badge */}
-                                {mainArticle.category && (
-                                    <span className="absolute top-4 left-4 z-10 bg-black/60 backdrop-blur-md text-white text-xs font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border border-white/20 shadow-md">
-                                        {mainArticle.category}
-                                    </span>
-                                )}
-                                <img 
-                                    src={mainArticle.image} 
-                                    alt={mainArticle.title} 
-                                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                            </div>
-                        </Link>
+                        <div className="relative mb-5">
+                            <SnowCap variant="card" seed={0} />
+                            <Link 
+                                to={`/blogs/${mainArticle.id}`}
+                                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                                className="block overflow-hidden rounded-[2rem] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 relative shadow-lg group-hover:shadow-2xl group-hover:shadow-theme-red/10 transition-all duration-500"
+                            >
+                                <div className="relative w-full aspect-[16/9] overflow-hidden">
+                                    {/* Category Badge */}
+                                    {mainArticle.category && (
+                                        <span className="absolute top-4 left-4 z-10 bg-black/60 backdrop-blur-md text-white text-xs font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border border-white/20 shadow-md">
+                                            {mainArticle.category}
+                                        </span>
+                                    )}
+                                    <img 
+                                        src={mainArticle.image} 
+                                        alt={mainArticle.title} 
+                                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                </div>
+                            </Link>
+                        </div>
 
                         {/* Date */}
                         <div className="flex items-center gap-2 mb-2">
@@ -166,8 +170,9 @@ const Blog: React.FC = () => {
 
                 {/* Side Articles */}
                 <div className="lg:w-1/3 flex flex-col justify-between gap-6 sm:gap-8">
-                    {sideArticles.map((article) => (
-                        <div key={article.id} className="group flex flex-col p-4 rounded-2xl bg-gray-50/50 dark:bg-white/[0.02] border border-black/5 dark:border-white/5 hover:border-theme-red/30 transition-all duration-300">
+                    {sideArticles.map((article, index) => (
+                        <div key={article.id} className="relative group flex flex-col p-4 rounded-2xl bg-gray-50/50 dark:bg-white/[0.02] border border-black/5 dark:border-white/5 hover:border-theme-red/30 transition-all duration-300">
+                            <SnowCap variant="compact" seed={index + 1} />
                             <Link 
                                 to={`/blogs/${article.id}`}
                                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

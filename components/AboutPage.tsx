@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import ResizableButton from './ResizableButton';
 import { CodeIcon, FilmIcon, LandmarkIcon } from './icons';
+import SnowCap from './SnowCap';
 
 // 1. Standalone Clickable Mustang Drive Component
 const MustangDriveContainer: React.FC = () => {
@@ -175,20 +176,23 @@ const AboutPage: React.FC = () => {
                     <div className="absolute -inset-2 bg-gradient-to-tr from-theme-red/20 via-transparent to-transparent rounded-[3rem] blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-700 pointer-events-none" />
 
                     {/* Image Container */}
-                    <div className="relative rounded-[2.5rem] overflow-hidden bg-gray-100 dark:bg-white/5 border border-black/10 dark:border-white/10 shadow-2xl">
-                        <img 
-                            src="/landing-page-images/abhay-profile.JPG" 
-                            alt="Abhay Kishor" 
-                            className="rounded-[2.5rem] object-cover w-full h-[420px] sm:h-[500px] md:h-[580px] transition-transform duration-700 ease-out group-hover:scale-105" 
-                        />
+                    <div className="relative">
+                        <SnowCap variant="card" seed={0} />
+                        <div className="relative rounded-[2.5rem] overflow-hidden bg-gray-100 dark:bg-white/5 border border-black/10 dark:border-white/10 shadow-2xl">
+                            <img 
+                                src="/landing-page-images/abhay-profile.JPG" 
+                                alt="Abhay Kishor" 
+                                className="rounded-[2.5rem] object-cover w-full h-[420px] sm:h-[500px] md:h-[580px] transition-transform duration-700 ease-out group-hover:scale-105" 
+                            />
 
-                        {/* Architectural Blueprint Grid Lines Overlay (Interactive) */}
-                        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+                            {/* Architectural Blueprint Grid Lines Overlay (Interactive) */}
+                            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
 
-                        {/* Top Floating Badge */}
-                        <div className="absolute top-6 right-6 backdrop-blur-md bg-black/60 text-white text-xs font-mono px-4 py-2 rounded-full border border-white/20 flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-theme-red animate-pulse" />
-                            <span>＠IIT_Roorkee</span>
+                            {/* Top Floating Badge */}
+                            <div className="absolute top-6 right-6 backdrop-blur-md bg-black/60 text-white text-xs font-mono px-4 py-2 rounded-full border border-white/20 flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-theme-red animate-pulse" />
+                                <span>＠IIT_Roorkee</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -215,11 +219,13 @@ const AboutPage: React.FC = () => {
 
                     {/* Interactive Stat Highlight Cards */}
                     <div className="grid grid-cols-2 gap-4 w-full mt-8">
-                        <div className="p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+                        <div className="relative p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+                            <SnowCap variant="compact" seed={1} />
                             <p className="text-2xl sm:text-3xl font-black text-light-text dark:text-dark-text">IIT Roorkee</p>
                             <p className="text-xs font-semibold text-light-text-muted dark:text-dark-text-muted uppercase tracking-wider mt-1">Arch & Planning</p>
                         </div>
-                        <div className="p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+                        <div className="relative p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+                            <SnowCap variant="compact" seed={2} />
                             <p className="text-2xl sm:text-3xl font-black text-theme-red">Hybrid</p>
                             <p className="text-xs font-semibold text-light-text-muted dark:text-dark-text-muted uppercase tracking-wider mt-1">Spatial + Full-Stack</p>
                         </div>
@@ -262,8 +268,9 @@ const AboutPage: React.FC = () => {
                     {expertise.map((item, i) => (
                         <div 
                             key={i} 
-                            className={`p-8 rounded-[2.5rem] bg-gradient-to-b ${item.accent} bg-gray-50 dark:bg-white/[0.02] border border-black/5 dark:border-white/10 ${item.border} transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 group flex flex-col justify-between`}
+                            className={`relative p-8 rounded-[2.5rem] bg-gradient-to-b ${item.accent} bg-gray-50 dark:bg-white/[0.02] border border-black/5 dark:border-white/10 ${item.border} transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 group flex flex-col justify-between`}
                         >
+                            <SnowCap variant="card" seed={i} />
                             <div>
                                 <div className="flex items-center justify-between mb-4">
                                     <span className="text-xs font-mono font-bold text-theme-red uppercase tracking-widest">0{i + 1} // DOMAIN</span>
@@ -332,7 +339,9 @@ const AboutPage: React.FC = () => {
                     </div>
 
                     {/* Right Column: Dynamic Content Card */}
-                    <div className="flex-1 w-full min-h-[380px] p-8 sm:p-10 rounded-[2.5rem] bg-gray-50 dark:bg-white/5 border border-black/10 dark:border-white/10 flex flex-col justify-between shadow-xl relative overflow-hidden">
+                    <div className="relative flex-1 w-full">
+                        <SnowCap variant="card" seed={1} />
+                        <div className="w-full min-h-[380px] p-8 sm:p-10 rounded-[2.5rem] bg-gray-50 dark:bg-white/5 border border-black/10 dark:border-white/10 flex flex-col justify-between shadow-xl relative overflow-hidden">
                         
                         {/* Decorative Accent Ring */}
                         <div className="absolute -top-12 -right-12 w-40 h-40 bg-theme-red/10 rounded-full blur-3xl pointer-events-none" />
@@ -385,6 +394,7 @@ const AboutPage: React.FC = () => {
                             <Link to="/blogs" className="text-theme-red hover:underline flex items-center gap-1">
                                 Read My Stories →
                             </Link>
+                        </div>
                         </div>
                     </div>
                 </div>

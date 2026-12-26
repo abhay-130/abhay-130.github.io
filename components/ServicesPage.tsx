@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import ResizableButton from './ResizableButton';
 import { sanityClient } from './data/sanityClient';
 import { MailIcon, PhoneIcon } from './icons';
+import SnowCap from './SnowCap';
 
 interface Testimonial {
   id?: string;
@@ -175,7 +176,8 @@ const ServicesPage: React.FC = () => {
         </div>
 
         {/* --- SIMPLE INFO STRIP --- */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 sm:p-8 rounded-[2rem] bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10 mb-16">
+        <div className="relative grid grid-cols-2 md:grid-cols-4 gap-4 p-6 sm:p-8 rounded-[2rem] bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10 mb-16">
+          <SnowCap variant="card" seed={1} />
           <div className="flex flex-col">
             <span className="text-2xl sm:text-3xl font-black text-theme-red">IIT Roorkee</span>
             <span className="text-xs font-mono uppercase tracking-wider text-light-text-muted dark:text-dark-text-muted">Undergraduate</span>
@@ -196,11 +198,13 @@ const ServicesPage: React.FC = () => {
 
         {/* --- SERVICES GRID --- */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <div 
               key={service.id} 
-              className="group flex flex-col justify-between p-8 sm:p-10 rounded-[2.5rem] bg-gray-50 dark:bg-[#1a1a1a] border border-black/5 dark:border-white/10 hover:border-theme-red/40 transition-all duration-500 hover:shadow-2xl hover:shadow-theme-red/10 relative overflow-hidden"
+              className="relative group"
             >
+              <SnowCap variant="card" seed={index} />
+              <div className="h-full flex flex-col justify-between p-8 sm:p-10 rounded-[2.5rem] bg-gray-50 dark:bg-[#1a1a1a] border border-black/5 dark:border-white/10 hover:border-theme-red/40 transition-all duration-500 hover:shadow-2xl hover:shadow-theme-red/10 relative overflow-hidden">
               <div>
                 <div className="flex items-center justify-between mb-8">
                   <div className="transform transition-transform group-hover:scale-110 group-hover:rotate-3 origin-left duration-300">
@@ -257,13 +261,15 @@ const ServicesPage: React.FC = () => {
                   <span className="transform transition-transform group-hover/btn:translate-x-1">→</span>
                 </button>
               </div>
+              </div>
 
             </div>
           ))}
         </div>
 
         {/* --- SIMPLE APPROACH SECTION --- */}
-        <div className="mt-20 p-8 sm:p-12 rounded-[2.5rem] bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+        <div className="relative mt-20 p-8 sm:p-12 rounded-[2.5rem] bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+          <SnowCap variant="card" seed={2} />
           <div className="max-w-3xl mb-10">
             <span className="text-xs font-mono font-bold uppercase tracking-[3px] text-theme-red block mb-2">
               MY APPROACH
@@ -274,7 +280,8 @@ const ServicesPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white dark:bg-black/40 border border-gray-200 dark:border-gray-800">
+            <div className="relative p-6 rounded-2xl bg-white dark:bg-black/40 border border-gray-200 dark:border-gray-800">
+              <SnowCap variant="compact" seed={0} />
               <span className="text-theme-red font-mono font-bold text-lg block mb-2">01.</span>
               <h3 className="font-extrabold text-base mb-2 text-light-text dark:text-white">Design Discipline</h3>
               <p className="text-xs sm:text-sm text-light-text-muted dark:text-dark-text-muted leading-relaxed">
@@ -282,7 +289,8 @@ const ServicesPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white dark:bg-black/40 border border-gray-200 dark:border-gray-800">
+            <div className="relative p-6 rounded-2xl bg-white dark:bg-black/40 border border-gray-200 dark:border-gray-800">
+              <SnowCap variant="compact" seed={1} />
               <span className="text-theme-red font-mono font-bold text-lg block mb-2">02.</span>
               <h3 className="font-extrabold text-base mb-2 text-light-text dark:text-white">Combined Skills</h3>
               <p className="text-xs sm:text-sm text-light-text-muted dark:text-dark-text-muted leading-relaxed">
@@ -290,7 +298,8 @@ const ServicesPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white dark:bg-black/40 border border-gray-200 dark:border-gray-800">
+            <div className="relative p-6 rounded-2xl bg-white dark:bg-black/40 border border-gray-200 dark:border-gray-800">
+              <SnowCap variant="compact" seed={2} />
               <span className="text-theme-red font-mono font-bold text-lg block mb-2">03.</span>
               <h3 className="font-extrabold text-base mb-2 text-light-text dark:text-white">Direct Communication</h3>
               <p className="text-xs sm:text-sm text-light-text-muted dark:text-dark-text-muted leading-relaxed">
@@ -352,7 +361,9 @@ const ServicesPage: React.FC = () => {
         </div>
 
         {/* --- CALL TO ACTION SECTION (REVERSED CONTAINER) --- */}
-        <div className="mt-20 p-8 sm:p-16 rounded-[3rem] bg-gray-100 dark:bg-[#121212] border border-black/10 dark:border-white/15 text-light-text dark:text-white flex flex-col items-center text-center relative overflow-hidden shadow-2xl">
+        <div className="relative mt-20">
+          <SnowCap variant="card" seed={0} />
+          <div className="p-8 sm:p-16 rounded-[3rem] bg-gray-100 dark:bg-[#121212] border border-black/10 dark:border-white/15 text-light-text dark:text-white flex flex-col items-center text-center relative overflow-hidden shadow-2xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-theme-red/10 border border-theme-red/20 text-theme-red text-xs font-mono font-bold tracking-widest uppercase mb-6">
             <span>GET IN TOUCH</span>
           </div>
@@ -384,6 +395,7 @@ const ServicesPage: React.FC = () => {
                 +91 82737 46070
               </ResizableButton>
             </a>
+          </div>
           </div>
         </div>
 

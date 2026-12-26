@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sanityClient } from './data/sanityClient';
 import { blogArticles as staticBlogArticles } from './data/blogData';
+import SnowCap from './SnowCap';
 
 interface BlogArticle {
     id: string;
@@ -89,7 +90,7 @@ const BlogsPage: React.FC = () => {
 
                 {/* Creative Grid Layout */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                    {articles.map((article) => {
+                    {articles.map((article, index) => {
                         const embedUrl = getYouTubeEmbedUrl(article.youtubeUrl);
 
                         return (
@@ -98,28 +99,31 @@ const BlogsPage: React.FC = () => {
                                 className="group flex flex-col h-full"
                             >
                                 {/* Media Container */}
-                                <div className="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] w-full bg-black/5 dark:bg-white/5">
-                                    {embedUrl ? (
-                                        <iframe
-                                            src={embedUrl}
-                                            title={article.title}
-                                            className="w-full h-full border-0 rounded-2xl"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowFullScreen
-                                        />
-                                    ) : (
-                                        <Link to={`/blogs/${article.id}`} className="block w-full h-full">
-                                            <img
-                                                src={article.image}
-                                                alt={article.title}
-                                                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                <div className="relative mb-6">
+                                    <SnowCap variant="card" seed={index} />
+                                    <div className="relative overflow-hidden rounded-2xl aspect-[4/3] w-full bg-black/5 dark:bg-white/5">
+                                        {embedUrl ? (
+                                            <iframe
+                                                src={embedUrl}
+                                                title={article.title}
+                                                className="w-full h-full border-0 rounded-2xl"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                allowFullScreen
                                             />
-                                        </Link>
-                                    )}
+                                        ) : (
+                                            <Link to={`/blogs/${article.id}`} className="block w-full h-full">
+                                                <img
+                                                    src={article.image}
+                                                    alt={article.title}
+                                                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                                                />
+                                            </Link>
+                                        )}
 
-                                    {/* Overlay Date Badge */}
-                                    <div className="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm text-black dark:text-white pointer-events-none">
-                                        {article.date}
+                                        {/* Overlay Date Badge */}
+                                        <div className="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm text-black dark:text-white pointer-events-none">
+                                            {article.date}
+                                        </div>
                                     </div>
                                 </div>
 

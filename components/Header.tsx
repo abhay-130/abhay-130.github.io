@@ -108,7 +108,7 @@ const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme, snowEnabled, t
                         bg-white/10 dark:bg-black/20 backdrop-blur-md 
                         border border-white/20 dark:border-white/10 
                         rounded-full shadow-lg transition-all duration-500 pointer-events-auto">
-          <SnowCap variant="pill" enabled={snowEnabled} />
+          <SnowCap variant="header" enabled={snowEnabled} />
           
           {/* 1. LOGO / BRAND NAME */}
           <div className="flex-shrink-0">

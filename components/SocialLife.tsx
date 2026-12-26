@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ResizableButton from './ResizableButton';
 import { useNavigate } from 'react-router-dom';
+import SnowCap from './SnowCap';
 
 const SocialLife: React.FC = () => {
   const navigate = useNavigate();
@@ -69,10 +70,12 @@ const SocialLife: React.FC = () => {
 
       {/* --- RIGHT: SIMPLE CAROUSEL IMAGE CONTAINER WITH SUBTLE DROP SHADOW --- */}
       <div className="flex-1 w-full order-1 md:order-2 flex justify-center">
-        <div 
-          onClick={handleNavigation}
-          className="relative w-full max-w-[540px] cursor-pointer group overflow-hidden rounded-[2rem] border border-black/5 dark:border-white/10 shadow-lg hover:shadow-xl transition-all duration-300"
-        >
+        <div className="relative w-full max-w-[540px]">
+          <SnowCap variant="card" seed={2} />
+          <div 
+            onClick={handleNavigation}
+            className="relative w-full cursor-pointer group overflow-hidden rounded-[2rem] border border-black/5 dark:border-white/10 shadow-lg hover:shadow-xl transition-all duration-300"
+          >
           {/* Image Slider Wrapper */}
           <div className="overflow-hidden relative aspect-[4/3] w-full">
             
@@ -118,6 +121,7 @@ const SocialLife: React.FC = () => {
             </div>
 
           </div>
+        </div>
         </div>
       </div>
 

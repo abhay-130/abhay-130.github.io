@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ResizableButton from './ResizableButton';
 import { sanityClient } from './data/sanityClient';
 import { CameraIcon } from './icons';
+import SnowCap from './SnowCap';
 
 export interface ProjectMedia {
   type: 'image' | 'video';
@@ -129,12 +130,14 @@ const ProjectsPage: React.FC = () => {
               const isFullWidth = index % 3 === 0;
 
               return (
-                <div 
-                  key={item.id} 
-                  className={`group relative overflow-hidden rounded-[2.5rem] bg-gray-50 dark:bg-gray-900/60 border border-black/5 dark:border-white/10 shadow-xl transition-all duration-500 hover:-translate-y-1 ${
+                <div
+                  key={item.id}
+                  className={`group relative transition-all duration-500 hover:-translate-y-1 ${
                     isFullWidth ? 'md:col-span-2 h-[420px] md:h-[580px]' : 'h-[480px] md:h-[520px]'
                   }`}
                 >
+                  <SnowCap variant="card" seed={index} />
+                  <div className="relative w-full h-full overflow-hidden rounded-[2.5rem] bg-gray-50 dark:bg-gray-900/60 border border-black/5 dark:border-white/10 shadow-xl">
                   {/* Main Media Image */}
                   <img 
                     src={item.mainImage} 
@@ -203,7 +206,7 @@ const ProjectsPage: React.FC = () => {
                       )}
                     </div>
                   </div>
-
+                </div>
                 </div>
               );
             })}

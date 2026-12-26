@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { sanityClient } from './data/sanityClient';
 import { blogArticles } from './data/blogData';
+import SnowCap from './SnowCap';
 
 interface ArticleDetail {
     id: string;
@@ -166,18 +167,21 @@ const BlogPostPage: React.FC = () => {
             </header>
 
             {/* Hero Image / YouTube Media Container */}
-            <div className="w-full aspect-video rounded-3xl overflow-hidden mb-12 shadow-xl bg-black/5 dark:bg-white/5">
-                {embedUrl ? (
-                    <iframe
-                        src={embedUrl}
-                        title={article.title}
-                        className="w-full h-full border-0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                    />
-                ) : article.image ? (
-                    <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
-                ) : null}
+            <div className="relative w-full mb-12">
+                <SnowCap variant="card" seed={0} />
+                <div className="w-full aspect-video rounded-3xl overflow-hidden shadow-xl bg-black/5 dark:bg-white/5">
+                    {embedUrl ? (
+                        <iframe
+                            src={embedUrl}
+                            title={article.title}
+                            className="w-full h-full border-0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                        />
+                    ) : article.image ? (
+                        <img src={article.image} alt={article.title} className="w-full h-full object-cover" />
+                    ) : null}
+                </div>
             </div>
 
             {/* Content Body — UPDATED TO w-full TO ALIGN WITH IMAGE EDGES */}

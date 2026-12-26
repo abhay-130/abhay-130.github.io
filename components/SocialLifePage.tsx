@@ -4,6 +4,7 @@ import ResizableButton from './ResizableButton';
 import { socialLinks } from './data/socialLinks';
 import { sanityClient } from './data/sanityClient';
 import { CameraIcon, StarIcon } from './icons';
+import SnowCap from './SnowCap';
 
 interface CarouselImageItem {
     url: string;
@@ -79,7 +80,7 @@ const getImageAspectClass = (spanKey?: string) => {
     }
 };
 
-const SocialCard: React.FC<{ post: SocialMediaPost }> = ({ post }) => {
+const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, seed = 0 }) => {
     const rawImages = [
         ...(post.image ? [post.image] : []),
         ...(post.carouselImages && post.carouselImages.length > 0 ? post.carouselImages.map(item => item.url) : [])
@@ -100,7 +101,8 @@ const SocialCard: React.FC<{ post: SocialMediaPost }> = ({ post }) => {
     };
 
     return (
-        <div className={`flex flex-col p-3.5 rounded-[2.2rem] bg-gray-100 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 shadow-lg transition-colors duration-300 ${getGridSpanClass(post.gridSpan)}`}>
+        <div className={`relative flex flex-col p-3.5 rounded-[2.2rem] bg-gray-100 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 shadow-lg transition-colors duration-300 ${getGridSpanClass(post.gridSpan)}`}>
+            <SnowCap variant="card" seed={seed} />
             
             {/* INNER IMAGE CONTAINER */}
             <div className={`relative w-full rounded-[1.6rem] overflow-hidden bg-gray-200 dark:bg-black/80 flex items-center justify-center shrink-0 ${getImageAspectClass(post.gridSpan)}`}>
@@ -269,7 +271,8 @@ const WatchlistSection: React.FC = () => {
     );
 
     return (
-        <section className="w-full my-12 p-6 sm:p-8 rounded-[2.5rem] bg-gray-50/80 dark:bg-[#1a1a1a]/80 border border-black/10 dark:border-white/10 shadow-xl backdrop-blur-md">
+        <section className="relative w-full my-12 p-6 sm:p-8 rounded-[2.5rem] bg-gray-50/80 dark:bg-[#1a1a1a]/80 border border-black/10 dark:border-white/10 shadow-xl backdrop-blur-md">
+            <SnowCap variant="card" seed={1} />
             
             {/* Header + Tab Switcher */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-black/10 dark:border-white/10">
@@ -572,8 +575,8 @@ const SocialLifePage: React.FC = () => {
 
                 {galleryPosts.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-                        {galleryPosts.map((post) => (
-                            <SocialCard key={post.id} post={post} />
+                        {galleryPosts.map((post, idx) => (
+                            <SocialCard key={post.id} post={post} seed={idx} />
                         ))}
                     </div>
                 ) : (
@@ -589,7 +592,8 @@ const SocialLifePage: React.FC = () => {
             <WatchlistSection />
 
             {/* --- CREATIVE QUOTE BOX --- */}
-            <section className="w-full my-8 p-8 rounded-[2.5rem] bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+            <section className="relative w-full my-8 p-8 rounded-[2.5rem] bg-gray-50 dark:bg-white/5 border border-black/5 dark:border-white/10">
+                <SnowCap variant="card" seed={2} />
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div className="max-w-2xl">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-[3px] text-theme-red block mb-2">
