@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -26,7 +26,12 @@ import TermsPage from './components/TermsPage';
 import PrivacyPage from './components/PrivacyPage';
 import Chatbot from './components/Chatbot';
 import SnowEffect from './components/SnowEffect';
-import { SnowContext } from './components/SnowContext';
+import {
+  DEFAULT_SNOW_SETTINGS,
+  SnowContext,
+  SnowSettings,
+  SnowSurfaceEntry,
+} from './components/SnowContext';
 
 
 // Standardized equal vertical padding while preserving initial side paddings (px-7 sm:px-8 md:px-12 lg:px-16)
@@ -73,17 +78,57 @@ const App: React.FC = () => {
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return !prefersReducedMotion;
   });
+  const [snowSettings, setSnowSettings] = useState<SnowSettings>(() => {
+    if (typeof window === 'undefined') return DEFAULT_SNOW_SETTINGS;
+    try {
+      const saved = localStorage.getItem('snowSettings');
+      if (saved) {
+        return { ...DEFAULT_SNOW_SETTINGS, ...JSON.parse(saved) };
+      }
+    } catch {
+      // ignore corrupted storage
+    }
+    return DEFAULT_SNOW_SETTINGS;
+  });
+  const [controlsOpen, setControlsOpen] = useState(false);
+  const [fillSignal, setFillSignal] = useState(0);
+  const [clearSignal, setClearSignal] = useState(0);
+  const surfacesRef = useRef<Map<string, SnowSurfaceEntry>>(new Map());
   const location = useLocation();
   
   const isDrivePage = location.pathname === '/drive';
 
-  const toggleSnow = () => {
+  const toggleSnow = useCallback(() => {
     setSnowEnabled((prev) => {
       const next = !prev;
       localStorage.setItem('snowEnabled', String(next));
       return next;
     });
-  };
+  }, []);
+
+  const updateSettings = useCallback((partial: Partial<SnowSettings>) => {
+    setSnowSettings((prev) => {
+      const next = { ...prev, ...partial };
+      localStorage.setItem('snowSettings', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
+  const triggerFillNow = useCallback(() => {
+    setFillSignal((n) => n + 1);
+  }, []);
+
+  const triggerClear = useCallback(() => {
+    setClearSignal((n) => n + 1);
+  }, []);
+
+  const registerSurface = useCallback((entry: SnowSurfaceEntry) => {
+    surfacesRef.current.set(entry.id, entry);
+  }, []);
+
+  const unregisterSurface = useCallback((id: string) => {
+    surfacesRef.current.delete(id);
+  }, []);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -122,10 +167,32 @@ const App: React.FC = () => {
 
         // 2. Standard Shell Render for All Other Pages
         return (
-          <SnowContext.Provider value={{ snowEnabled, toggleSnow }}>
+          <SnowContext.Provider
+            value={{
+              snowEnabled,
+              toggleSnow,
+              settings: snowSettings,
+              updateSettings,
+              controlsOpen,
+              setControlsOpen,
+              fillSignal,
+              clearSignal,
+              triggerFillNow,
+              triggerClear,
+              registerSurface,
+              unregisterSurface,
+            }}
+          >
             <div className="bg-white dark:bg-dark-bg text-light-text dark:text-dark-text font-poppins transition-colors duration-400 ease-in-out overflow-x-hidden">
               <ScrollToTop />
-              <SnowEffect enabled={snowEnabled} isDarkMode={isDarkMode} />
+              <SnowEffect
+                enabled={snowEnabled}
+                isDarkMode={isDarkMode}
+                settings={snowSettings}
+                surfacesRef={surfacesRef}
+                fillSignal={fillSignal}
+                clearSignal={clearSignal}
+              />
 
       {/* Header with Theme Switcher & Snow Toggle */}
       <Header

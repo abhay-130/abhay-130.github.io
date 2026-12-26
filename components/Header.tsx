@@ -86,7 +86,7 @@ const Header: React.FC<HeaderProps> = ({ isDarkMode, toggleTheme, snowEnabled, t
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-transparent transition-all duration-300 pt-4 sm:pt-6 px-4 sm:px-10 md:px-12 lg:px-16 xl:px-20 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300 pt-4 sm:pt-6 px-4 sm:px-10 md:px-12 lg:px-16 xl:px-20 pointer-events-none">
       
       {/* DRIVE PAGE FOLDED STATE (CIRCULAR FAVICON BUTTON) */}
       {isDrivePage && !isDriveExpanded ? (
