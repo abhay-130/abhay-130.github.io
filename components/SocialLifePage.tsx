@@ -5,6 +5,7 @@ import { socialLinks } from './data/socialLinks';
 import { sanityClient } from './data/sanityClient';
 import { CameraIcon, StarIcon } from './icons';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 interface CarouselImageItem {
     url: string;
@@ -114,7 +115,7 @@ const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, 
                             className="absolute inset-0 w-full h-full object-cover blur-xl opacity-30 pointer-events-none"
                         />
                         <img
-                            src={post.image}
+                            src={urlForImage(post.image, 800)}
                             alt={post.title}
                             loading="lazy"
                             decoding="async"
@@ -143,7 +144,7 @@ const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, 
                             {images.map((imgUrl, idx) => (
                                 <div key={idx} className="w-full h-full shrink-0 flex items-center justify-center p-1">
                                     <img
-                                        src={imgUrl}
+                                        src={urlForImage(imgUrl, 800)}
                                         alt={`${post.title} - ${idx + 1}`}
                                         loading="lazy"
                                         decoding="async"
@@ -165,7 +166,7 @@ const SocialCard: React.FC<{ post: SocialMediaPost; seed?: number }> = ({ post, 
                             className="absolute inset-0 w-full h-full object-cover blur-xl opacity-30 pointer-events-none"
                         />
                         <img
-                            src={post.image}
+                            src={urlForImage(post.image, 800)}
                             alt={post.title}
                             loading="lazy"
                             decoding="async"
@@ -502,7 +503,7 @@ const SocialLifePage: React.FC = () => {
                                 {carouselImages.map((img, idx) => (
                                     <div key={idx} className="w-full h-full shrink-0 relative flex items-center justify-center">
                                         <img 
-                                            src={img.src} 
+                                            src={urlForImage(img.src, 800)} 
                                             alt={img.caption}
                                             loading="lazy"
                                             decoding="async"

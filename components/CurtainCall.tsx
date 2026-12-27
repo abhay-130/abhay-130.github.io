@@ -1,6 +1,7 @@
 import React from 'react';
 import ResizableButton from './ResizableButton';
 import { LandmarkIcon, MapPinIcon, ZapIcon } from './icons';
+import { urlForImage } from '../lib/sanityImage';
 
 const CurtainCall: React.FC = () => {
   const handleDownload = () => {
@@ -65,7 +66,7 @@ const CurtainCall: React.FC = () => {
       {/* RIGHT COLUMN: ORIGINAL UNTOUCHED IMAGE CONTAINER */}
       <div className="flex-1 flex justify-center lg:justify-end w-full lg:w-auto">
         <img 
-          src="/landing-page-images/conclusion-image.jpg" 
+          src={urlForImage('/landing-page-images/conclusion-image.jpg', 800)} 
           alt="Thank You" 
           loading="lazy"
           decoding="async"

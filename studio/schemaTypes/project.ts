@@ -64,13 +64,32 @@ export default {
       title: 'Main Cover Image',
       type: 'image',
       options: { hotspot: true },
+      fields: [
+        {
+          name: 'alt',
+          title: 'Alt Text',
+          type: 'string',
+        },
+      ],
       validation: (Rule: any) => Rule.required(),
     },
     {
       name: 'gallery',
       title: 'Additional Case Study Photos',
       type: 'array',
-      of: [{ type: 'image', options: { hotspot: true } }],
+      of: [
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alt Text',
+              type: 'string',
+            },
+          ],
+        },
+      ],
     },
     /* --- RICH TEXT FIELD FOR BOLD, ITALICS, HEADINGS & LISTS --- */
     {

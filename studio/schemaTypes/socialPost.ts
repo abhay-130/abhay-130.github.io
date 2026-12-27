@@ -25,6 +25,13 @@ export default {
       title: 'Main Photo / Cover Image',
       type: 'image',
       options: { hotspot: true },
+      fields: [
+        {
+          name: 'alt',
+          title: 'Alt Text',
+          type: 'string',
+        },
+      ],
       description: 'Used as the main thumbnail in grids or fallback.',
     },
     {
@@ -40,6 +47,11 @@ export default {
             {
               name: 'caption',
               title: 'Caption / Subtitle',
+              type: 'string',
+            },
+            {
+              name: 'alt',
+              title: 'Alt Text',
               type: 'string',
             },
           ],

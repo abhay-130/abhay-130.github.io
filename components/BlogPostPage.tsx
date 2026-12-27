@@ -5,6 +5,7 @@ import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { sanityClient } from './data/sanityClient';
 import { blogArticles } from './data/blogData';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 interface ArticleDetail {
     id: string;
@@ -179,7 +180,7 @@ const BlogPostPage: React.FC = () => {
                             allowFullScreen
                         />
                     ) : article.image ? (
-                        <img src={article.image} alt={article.title} loading="eager" decoding="async" className="w-full h-full object-cover" />
+                        <img src={urlForImage(article.image, 1200)} alt={article.title} loading="eager" decoding="async" className="w-full h-full object-cover" />
                     ) : null}
                 </div>
             </div>

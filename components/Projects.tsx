@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 const projectItems = [
   { image: '/landing-page-images/architecture.jpg', title: 'Architecture', category: 'Spaces & Structures' },
@@ -54,7 +55,7 @@ const Projects: React.FC = () => {
             >
             {/* Background Image */}
             <img 
-              src={item.image} 
+              src={urlForImage(item.image, 800)} 
               alt={item.title} 
               loading="lazy"
               decoding="async"

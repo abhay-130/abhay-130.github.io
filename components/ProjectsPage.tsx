@@ -5,6 +5,7 @@ import ResizableButton from './ResizableButton';
 import { sanityClient } from './data/sanityClient';
 import { CameraIcon } from './icons';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 export interface ProjectMedia {
   type: 'image' | 'video';
@@ -140,7 +141,7 @@ const ProjectsPage: React.FC = () => {
                   <div className="relative w-full h-full overflow-hidden rounded-[2.5rem] bg-gray-50 dark:bg-gray-900/60 border border-black/5 dark:border-white/10 shadow-xl">
                   {/* Main Media Image */}
                   <img 
-                    src={item.mainImage} 
+                    src={urlForImage(item.mainImage, isFullWidth ? 1200 : 800)} 
                     alt={item.title} 
                     loading="lazy"
                     decoding="async"

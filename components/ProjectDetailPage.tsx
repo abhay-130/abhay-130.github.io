@@ -5,6 +5,7 @@ import ResizableButton from './ResizableButton';
 import { sanityClient } from './data/sanityClient';
 import { PortableText } from '@portabletext/react';
 import { ZapIcon } from './icons';
+import { urlForImage } from '../lib/sanityImage';
 
 interface ProjectDetail {
   id: string;
@@ -166,7 +167,7 @@ const ProjectDetailPage: React.FC = () => {
       <section className="mb-12">
         <div className="w-full h-[360px] sm:h-[500px] md:h-[620px] rounded-[2.5rem] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl mb-4 bg-gray-100 dark:bg-gray-900">
           <img
-            src={activeImage || project.mainImage}
+            src={urlForImage(activeImage || project.mainImage, 1200)}
             alt={project.title}
             loading="eager"
             decoding="async"
@@ -187,7 +188,7 @@ const ProjectDetailPage: React.FC = () => {
                     : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
-                <img src={img} alt={`Shot ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <img src={urlForImage(img, 320)} alt={`Shot ${idx + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

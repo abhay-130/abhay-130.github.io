@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { sanityClient } from './data/sanityClient';
 import { blogArticles as staticBlogArticles } from './data/blogData';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 interface BlogArticle {
     id: string;
@@ -113,7 +114,7 @@ const BlogsPage: React.FC = () => {
                                         ) : (
                                             <Link to={`/blogs/${article.id}`} className="block w-full h-full">
                                                 <img
-                                                    src={article.image}
+                                                    src={urlForImage(article.image, 800)}
                                                     alt={article.title}
                                                     loading="lazy"
                                                     decoding="async"

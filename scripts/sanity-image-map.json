@@ -1,0 +1,92 @@
+{
+  "/landing-page-images/architecture.jpg": {
+    "_id": "image-a32b1ac57c352ccee4a82210f8037de52e0d45c9-768x1024-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/a32b1ac57c352ccee4a82210f8037de52e0d45c9-768x1024.jpg",
+    "filename": "architecture.jpg"
+  },
+  "/landing-page-images/design.JPG": {
+    "_id": "image-a3efba4483ed96351ac77d2848624b1fa2951d64-1512x1932-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/a3efba4483ed96351ac77d2848624b1fa2951d64-1512x1932.jpg",
+    "filename": "design.JPG"
+  },
+  "/landing-page-images/code.JPG": {
+    "_id": "image-d7965c76fb4dccb886ca1e9aa7e678e04306ea79-750x1334-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/d7965c76fb4dccb886ca1e9aa7e678e04306ea79-750x1334.jpg",
+    "filename": "code.JPG"
+  },
+  "/landing-page-images/career.jpeg": {
+    "_id": "image-d440b43d0110a679f6ff4d6374be162cf7029665-676x864-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/d440b43d0110a679f6ff4d6374be162cf7029665-676x864.jpg",
+    "filename": "career.jpeg"
+  },
+  "/landing-page-images/social.jpg": {
+    "_id": "image-04d464db08dfec284df83fd315dc48759e26f047-1813x2316-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/04d464db08dfec284df83fd315dc48759e26f047-1813x2316.jpg",
+    "filename": "social.jpg"
+  },
+  "/landing-page-images/photo1.JPG": {
+    "_id": "image-de734738ab76906acdfbaf7330ca69a36edfa805-6000x4000-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/de734738ab76906acdfbaf7330ca69a36edfa805-6000x4000.jpg",
+    "filename": "photo1.JPG"
+  },
+  "/landing-page-images/photo2.JPG": {
+    "_id": "image-91cb4b59de58246a50d9aa5bf3ba548c7306088e-3401x2353-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/91cb4b59de58246a50d9aa5bf3ba548c7306088e-3401x2353.jpg",
+    "filename": "photo2.JPG"
+  },
+  "/landing-page-images/photo3.JPG": {
+    "_id": "image-f28106df6f8226145296e2cd2b8e6ab24ef62902-6000x4000-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/f28106df6f8226145296e2cd2b8e6ab24ef62902-6000x4000.jpg",
+    "filename": "photo3.JPG"
+  },
+  "/landing-page-images/photo4.JPG": {
+    "_id": "image-d740b0f763f1a7bc650a73692c919a1dc013865d-1200x1096-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/d740b0f763f1a7bc650a73692c919a1dc013865d-1200x1096.jpg",
+    "filename": "photo4.JPG"
+  },
+  "/social-life-page-images/image1.JPG": {
+    "_id": "image-de734738ab76906acdfbaf7330ca69a36edfa805-6000x4000-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/de734738ab76906acdfbaf7330ca69a36edfa805-6000x4000.jpg",
+    "filename": "image1.JPG"
+  },
+  "/social-life-page-images/image2.JPG": {
+    "_id": "image-91cb4b59de58246a50d9aa5bf3ba548c7306088e-3401x2353-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/91cb4b59de58246a50d9aa5bf3ba548c7306088e-3401x2353.jpg",
+    "filename": "image2.JPG"
+  },
+  "/social-life-page-images/image3.JPG": {
+    "_id": "image-f28106df6f8226145296e2cd2b8e6ab24ef62902-6000x4000-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/f28106df6f8226145296e2cd2b8e6ab24ef62902-6000x4000.jpg",
+    "filename": "image3.JPG"
+  },
+  "/social-life-page-images/image4.JPG": {
+    "_id": "image-d740b0f763f1a7bc650a73692c919a1dc013865d-1200x1096-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/d740b0f763f1a7bc650a73692c919a1dc013865d-1200x1096.jpg",
+    "filename": "image4.JPG"
+  },
+  "/social-life-page-images/image5.JPG": {
+    "_id": "image-1d3221fc6d1361c2740b1ea436e1adfdf5de7c6b-9280x5220-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/1d3221fc6d1361c2740b1ea436e1adfdf5de7c6b-9280x5220.jpg",
+    "filename": "image5.JPG"
+  },
+  "/landing-page-images/conclusion-image.jpg": {
+    "_id": "image-13519b0bc5a17f6da5ff21db4ff9076e86d57d6b-2496x2757-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/13519b0bc5a17f6da5ff21db4ff9076e86d57d6b-2496x2757.jpg",
+    "filename": "conclusion-image.jpg"
+  },
+  "/blog-images/landingpage-blogs-images/IMG_9832.jpg": {
+    "_id": "image-2fa952f1c7efae1261422b42bf3636d372de0fe8-1280x832-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/2fa952f1c7efae1261422b42bf3636d372de0fe8-1280x832.jpg",
+    "filename": "IMG_9832.jpg"
+  },
+  "/blog-images/landingpage-blogs-images/IMG_9988.jpeg": {
+    "_id": "image-8dd8ba6b7c6cb2e3946aed3510fec3b59894163b-4032x2788-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/8dd8ba6b7c6cb2e3946aed3510fec3b59894163b-4032x2788.jpg",
+    "filename": "IMG_9988.jpeg"
+  },
+  "/blog-images/landingpage-blogs-images/muhchodi.jpg": {
+    "_id": "image-0409b5e5836fa9b1b2195cbbafedb38794dcdfef-1599x899-jpg",
+    "url": "https://cdn.sanity.io/images/drfekthb/production/0409b5e5836fa9b1b2195cbbafedb38794dcdfef-1599x899.jpg",
+    "filename": "muhchodi.jpg"
+  }
+}

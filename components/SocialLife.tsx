@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ResizableButton from './ResizableButton';
 import { useNavigate } from 'react-router-dom';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 const SocialLife: React.FC = () => {
   const navigate = useNavigate();
@@ -87,7 +88,7 @@ const SocialLife: React.FC = () => {
               {images.map((imgSrc, index) => (
                 <div key={index} className="w-full h-full shrink-0 relative">
                   <img
-                    src={imgSrc}
+                    src={urlForImage(imgSrc, 800)}
                     alt={`Gallery moment ${index + 1}`}
                     loading="lazy"
                     decoding="async"

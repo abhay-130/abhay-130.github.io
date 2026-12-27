@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { sanityClient } from './data/sanityClient';
 import { blogArticles as staticBlogArticles } from './data/blogData';
 import SnowCap from './SnowCap';
+import { urlForImage } from '../lib/sanityImage';
 
 interface BlogArticle {
     id: string;
@@ -123,7 +124,7 @@ const Blog: React.FC = () => {
                                         </span>
                                     )}
                                     <img 
-                                        src={mainArticle.image} 
+                                        src={urlForImage(mainArticle.image, 1200)} 
                                         alt={mainArticle.title} 
                                         loading="lazy"
                                         decoding="async"
@@ -188,7 +189,7 @@ const Blog: React.FC = () => {
                                         </span>
                                     )}
                                     <img 
-                                        src={article.image} 
+                                        src={urlForImage(article.image, 800)} 
                                         alt={article.title} 
                                         loading="lazy"
                                         decoding="async"
